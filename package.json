@@ -1,0 +1,20 @@
+{
+  "name": "sono-gasztrobar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sono Gasztrobár weboldal – Azure Static Web Apps + Azure Functions tartalomkezelő",
+  "scripts": {
+    "postinstall": "npm --prefix api install --no-audit --no-fund",
+    "storage": "azurite-blob --silent --location .azurite --blobHost 127.0.0.1 --blobPort 10000",
+    "api": "node scripts/start-api.mjs",
+    "web": "swa start src --swa-config-location src --api-devserver-url http://localhost:7071",
+    "test": "npm --prefix api test"
+  },
+  "devDependencies": {
+    "@azure/static-web-apps-cli": "2.1.0",
+    "azurite": "3.38.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

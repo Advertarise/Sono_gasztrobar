@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tartalomkezelő – Sono Gasztrobár</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#1d1c1a">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/admin.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="topbar-brand" href="/" title="Ugrás a weboldalra">
+        <img src="/images/logo-white.webp" alt="Sono Gasztrobár" width="480" height="242">
+        <span>Tartalomkezelő</span>
+      </a>
+      <div class="topbar-user" data-user hidden>
+        <span class="user-name" data-user-name></span>
+        <a class="btn btn-small btn-on-dark" href="/" target="_blank" rel="noopener">Weboldal</a>
+        <a class="btn btn-small btn-on-dark" href="/.auth/logout?post_logout_redirect_uri=/admin/">Kijelentkezés</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="screen screen-center" data-screen="loading">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Betöltés…</p>
+    </section>
+
+    <section class="screen card narrow" data-screen="login" hidden>
+      <h1>Bejelentkezés</h1>
+      <p>A heti ajánlat, az étlap és a nyitvatartás szerkesztéséhez jelentkezz be.</p>
+      <div class="stack">
+        <a class="btn btn-primary btn-block" href="/.auth/login/aad?post_login_redirect_uri=/admin/">Belépés Microsoft-fiókkal</a>
+        <a class="btn btn-block" href="/.auth/login/github?post_login_redirect_uri=/admin/">Belépés GitHub-fiókkal</a>
+      </div>
+      <p class="hint">Csak a weboldal üzemeltetője által engedélyezett fiókokkal lehet szerkeszteni.</p>
+    </section>
+
+    <section class="screen card narrow" data-screen="forbidden" hidden>
+      <h1>Nincs szerkesztési jogosultság</h1>
+      <p>Ezzel a fiókkal vagy bejelentkezve: <strong data-forbidden-user></strong></p>
+      <p class="hint">Kérd meg a weboldal üzemeltetőjét, hogy adja hozzá ezt a fiókot a szerkesztőkhöz (ADMIN_USERS beállítás), majd jelentkezz be újra.</p>
+      <a class="btn btn-block" href="/.auth/logout?post_logout_redirect_uri=/admin/">Kijelentkezés / másik fiók</a>
+    </section>
+
+    <section class="screen card narrow" data-screen="error" hidden>
+      <h1>Hiba történt</h1>
+      <p data-error-text></p>
+      <button class="btn btn-primary" type="button" data-action="reload">Újrapróbálom</button>
+    </section>
+
+    <section class="screen" data-screen="editor" hidden>
+      <div class="tabs" role="tablist" aria-label="Szerkeszthető részek">
+        <button class="tab" type="button" role="tab" id="tab-weekly" aria-controls="panel-weekly" aria-selected="true" data-tab="weekly">Heti ajánlat</button>
+        <button class="tab" type="button" role="tab" id="tab-menu" aria-controls="panel-menu" aria-selected="false" tabindex="-1" data-tab="menu">Étlap</button>
+        <button class="tab" type="button" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="false" tabindex="-1" data-tab="info">Nyitvatartás</button>
+        <button class="tab" type="button" role="tab" id="tab-messages" aria-controls="panel-messages" aria-selected="false" tabindex="-1" data-tab="messages">Üzenetek <span class="badge" data-messages-badge hidden></span></button>
+      </div>
+
+      <!-- Weekly offers -->
+      <div class="panel" role="tabpanel" id="panel-weekly" aria-labelledby="tab-weekly" data-panel="weekly">
+        <div class="panel-head">
+          <div>
+            <h1>Heti ajánlat</h1>
+            <p class="hint">Ezek az ételek jelennek meg a főoldalon, a „Heti Ajánlataink” részben. A változások a <strong>Mentés és közzététel</strong> gombbal kerülnek ki az oldalra.</p>
+          </div>
+          <button class="btn btn-primary" type="button" data-action="add-weekly">+ Új étel</button>
+        </div>
+
+        <div class="card form-grid">
+          <label class="field"><span>Cím</span><input type="text" data-bind="weekly.title" maxlength="80"></label>
+          <label class="field"><span>Alcím</span><input type="text" data-bind="weekly.subtitle" maxlength="160"></label>
+          <label class="field"><span>Érvényesség <small>(nem kötelező, pl. „December 1–5.”)</small></span><input type="text" data-bind="weekly.period" maxlength="80"></label>
+        </div>
+
+        <ol class="item-list" data-weekly-list></ol>
+        <p class="empty" data-weekly-empty hidden>Még nincs étel a listában. Kattints az „Új étel” gombra!</p>
+        <div class="list-footer">
+          <button class="btn" type="button" data-action="add-weekly">+ Új étel</button>
+          <button class="btn btn-danger-ghost" type="button" data-action="clear-weekly">Összes étel törlése</button>
+        </div>
+      </div>
+
+      <!-- Full menu -->
+      <div class="panel" role="tabpanel" id="panel-menu" aria-labelledby="tab-menu" data-panel="menu" hidden>
+        <div class="panel-head">
+          <div>
+            <h1>Teljes étlap</h1>
+            <p class="hint">Töltsd fel az étlap oldalait képként (JPG, PNG, WebP) vagy PDF-ként. Az oldalak ebben a sorrendben jelennek meg a „Teljes étlap” oldalon.</p>
+          </div>
+        </div>
+
+        <label class="dropzone" data-dropzone>
+          <input class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.webp,.pdf" multiple data-menu-input>
+          <strong>+ Étlap oldalak feltöltése</strong>
+          <span>Kattints ide, vagy húzd ide a fájlokat (több is lehet egyszerre)</span>
+        </label>
+
+        <ol class="page-grid" data-menu-list></ol>
+        <p class="empty" data-menu-empty hidden>Még nincs feltöltött étlap oldal.</p>
+
+        <div class="card">
+          <label class="field"><span>Megjegyzés az étlap alatt <small>(nem kötelező, pl. „Az árak forintban értendők.”)</small></span><textarea data-bind="menu.note" maxlength="600" rows="3"></textarea></label>
+        </div>
+      </div>
+
+      <!-- Opening hours + announcement -->
+      <div class="panel" role="tabpanel" id="panel-info" aria-labelledby="tab-info" data-panel="info" hidden>
+        <div class="panel-head">
+          <div>
+            <h1>Nyitvatartás és közlemény</h1>
+            <p class="hint">A nyitvatartás minden oldal alján és a Kapcsolat oldalon látszik.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Nyitvatartás</h2>
+          <div class="hours-list" data-hours-list></div>
+          <button class="btn" type="button" data-action="add-hours">+ Sor hozzáadása</button>
+        </div>
+        <div class="card">
+          <h2>Közlemény az oldal tetején</h2>
+          <p class="hint">Rövid, sárga sáv minden oldal tetején – pl. ünnepi nyitvatartás, szabadság, akció.</p>
+          <label class="check"><input type="checkbox" data-bind="announcement.enabled"> Közlemény megjelenítése</label>
+          <label class="field"><span>Szöveg</span><textarea data-bind="announcement.text" maxlength="300" rows="2" placeholder="Pl.: December 24–26. között zárva tartunk. Boldog ünnepeket!"></textarea></label>
+        </div>
+      </div>
+
+      <!-- Contact messages -->
+      <div class="panel" role="tabpanel" id="panel-messages" aria-labelledby="tab-messages" data-panel="messages" hidden>
+        <div class="panel-head">
+          <div>
+            <h1>Üzenetek</h1>
+            <p class="hint" data-mail-hint></p>
+          </div>
+          <button class="btn" type="button" data-action="reload-messages">Frissítés</button>
+        </div>
+        <ol class="message-list" data-messages-list></ol>
+        <p class="empty" data-messages-empty hidden>Még nem érkezett üzenet.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="savebar" data-savebar hidden>
+    <div class="savebar-inner">
+      <span class="savebar-text" data-save-text>Nem mentett módosítások</span>
+      <div class="savebar-actions">
+        <button class="btn btn-ghost-dark" type="button" data-action="discard">Elvetés</button>
+        <button class="btn btn-primary" type="button" data-action="save">Mentés és közzététel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+
+  <template id="tpl-weekly-item">
+    <li class="item card">
+      <div class="item-photo">
+        <button class="photo-btn" type="button" data-item-action="photo" aria-label="Fotó feltöltése vagy cseréje">
+          <img alt="" data-photo hidden>
+          <span class="photo-empty" data-photo-empty>+ Fotó</span>
+          <span class="photo-change" data-photo-change hidden>Fotó cseréje</span>
+        </button>
+      </div>
+      <div class="item-fields">
+        <label class="field"><span>Étel neve</span><input type="text" data-field="name" maxlength="80"></label>
+        <label class="field"><span>Leírás</span><textarea data-field="description" maxlength="400" rows="2"></textarea></label>
+        <div class="field-row">
+          <label class="field"><span>Ár <small>(nem kötelező)</small></span><input type="text" data-field="price" maxlength="40" placeholder="pl. 3 490 Ft"></label>
+          <label class="field"><span>Címkék <small>(vesszővel)</small></span><input type="text" data-field="tags" maxlength="150" placeholder="pl. Vegán, Csípős"></label>
+        </div>
+        <div class="item-actions">
+          <label class="check"><input type="checkbox" data-field="visible"> Látható az oldalon</label>
+          <span class="spacer"></span>
+          <button class="icon-btn" type="button" data-item-action="up" aria-label="Feljebb" title="Feljebb">↑</button>
+          <button class="icon-btn" type="button" data-item-action="down" aria-label="Lejjebb" title="Lejjebb">↓</button>
+          <button class="btn btn-small btn-danger-ghost" type="button" data-item-action="remove">Törlés</button>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <template id="tpl-menu-page">
+    <li class="page card">
+      <div class="page-thumb">
+        <img alt="" data-thumb>
+        <span class="pdf-badge" data-pdf hidden>PDF</span>
+        <span class="page-number" data-page-number></span>
+      </div>
+      <label class="field"><span>Oldal címe</span><input type="text" data-field="title" maxlength="80"></label>
+      <div class="item-actions">
+        <button class="icon-btn" type="button" data-item-action="up" aria-label="Előrébb" title="Előrébb">←</button>
+        <button class="icon-btn" type="button" data-item-action="down" aria-label="Hátrébb" title="Hátrébb">→</button>
+        <span class="spacer"></span>
+        <button class="btn btn-small" type="button" data-item-action="replace">Csere</button>
+        <button class="btn btn-small btn-danger-ghost" type="button" data-item-action="remove">Törlés</button>
+      </div>
+    </li>
+  </template>
+
+  <template id="tpl-hours-row">
+    <div class="hours-row">
+      <input type="text" data-field="label" maxlength="40" placeholder="pl. Hétfő – Péntek" aria-label="Nap(ok)">
+      <input type="text" data-field="value" maxlength="60" placeholder="pl. 11:00 – 21:00" aria-label="Nyitvatartás">
+      <button class="icon-btn" type="button" data-item-action="remove" aria-label="Sor törlése" title="Sor törlése">×</button>
+    </div>
+  </template>
+
+  <template id="tpl-message">
+    <li class="message card">
+      <div class="message-head">
+        <strong data-m="name"></strong>
+        <time data-m="date"></time>
+      </div>
+      <div class="message-contact">
+        <a data-m="email"></a>
+        <a data-m="phone"></a>
+      </div>
+      <p class="message-body" data-m="message"></p>
+      <div class="item-actions">
+        <a class="btn btn-small" data-m="reply">Válasz e-mailben</a>
+        <span class="spacer"></span>
+        <button class="btn btn-small btn-danger-ghost" type="button" data-item-action="delete">Törlés</button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

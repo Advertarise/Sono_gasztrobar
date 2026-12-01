@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "weekly": {
+    "title": "Heti Ajánlataink",
+    "subtitle": "Ismerd meg ínycsiklandó ételeinket és italainkat!",
+    "period": "",
+    "items": [
+      {
+        "id": "w-tagliatelle",
+        "name": "Tagliatelle",
+        "description": "Zöld pesztóval és félig aszalt paradicsommal, parmezánnal vagy vegán parmezánnal",
+        "price": "",
+        "tags": [],
+        "image": "/images/heti/tagliatelle.webp",
+        "visible": true
+      },
+      {
+        "id": "w-karaj",
+        "name": "Grillezett karaj",
+        "description": "Gyömbéres barackos paradicsom raguval és zöldborsos nudlival",
+        "price": "",
+        "tags": [],
+        "image": "/images/heti/karaj.webp",
+        "visible": true
+      },
+      {
+        "id": "w-hajdina",
+        "name": "Hajdina palacsinta",
+        "description": "Sült karalábéval és grillezett barackkal, paradicsomos hagymalekvárral",
+        "price": "",
+        "tags": ["Vegán"],
+        "image": "/images/heti/hajdina.webp",
+        "visible": true
+      },
+      {
+        "id": "w-csirkecomb",
+        "name": "Csirkecomb filé",
+        "description": "Almás-mandulás borsósalátával, marinált lilahagymával",
+        "price": "",
+        "tags": [],
+        "image": "/images/heti/csirkecomb.webp",
+        "visible": true
+      },
+      {
+        "id": "w-harcsa",
+        "name": "Lecsós harcsa",
+        "description": "Rozmaringos burgonyával",
+        "price": "",
+        "tags": [],
+        "image": "/images/heti/harcsa.webp",
+        "visible": true
+      }
+    ]
+  },
+  "menu": {
+    "note": "",
+    "pages": [
+      { "id": "m-pizzaink-1", "title": "Pizzáink (1/2)", "type": "image", "src": "/images/etlap/pizzaink-1.webp", "w": 1485, "h": 1856 },
+      { "id": "m-pizzaink-2", "title": "Pizzáink (2/2)", "type": "image", "src": "/images/etlap/pizzaink-2.webp", "w": 1485, "h": 1856 },
+      { "id": "m-italok-1", "title": "Italok (1/2)", "type": "image", "src": "/images/etlap/italok-1.webp", "w": 1350, "h": 1688 },
+      { "id": "m-italok-2", "title": "Italok (2/2)", "type": "image", "src": "/images/etlap/italok-2.webp", "w": 1350, "h": 1688 }
+    ]
+  },
+  "hours": [
+    { "label": "Hétfő – Péntek", "value": "11:00 – 21:00" },
+    { "label": "Szombat", "value": "11:00 – 22:00" },
+    { "label": "Vasárnap", "value": "Zárva" }
+  ],
+  "announcement": {
+    "enabled": false,
+    "text": ""
+  }
+}

@@ -1,0 +1,16 @@
+node_modules/
+
+# Azure Functions local settings (may contain secrets)
+api/local.settings.json
+
+# Azurite local storage emulator data
+.azurite/
+__azurite_db*
+__blobstorage__/
+__queuestorage__/
+
+# Logs / OS / editor
+*.log
+.DS_Store
+Thumbs.db
+.env
