@@ -2,7 +2,11 @@
 (() => {
   'use strict';
 
-  const ICONS = '/images/icons.svg';
+  // Set on <html> by the GitHub Pages build (scripts/build-pages.mjs): the site lives under a
+  // sub-path there (data-base) and has no API (data-static). Both are absent on Azure.
+  const BASE = document.documentElement.dataset.base || '';
+  const STATIC = document.documentElement.hasAttribute('data-static');
+  const ICONS = `${BASE}/images/icons.svg`;
   const CACHE_KEY = 'sono-content-v1';
   const CACHE_MAX_AGE = 12 * 60 * 60 * 1000;
 
@@ -103,16 +107,18 @@
 
   async function fetchContent() {
     let res = null;
-    try {
-      res = await fetchWithTimeout('/api/content', 20000);
-    } catch {
-      res = null; // network error / timeout
+    if (!STATIC) {
+      try {
+        res = await fetchWithTimeout('/api/content', 20000);
+      } catch {
+        res = null; // network error / timeout
+      }
     }
     if (res && res.status === 200) return res.json();
     // 204 = nothing has been saved in the admin yet, 404 = no API (e.g. plain static preview):
     // use the defaults that ship with the site.
     if (res && res.status !== 204 && res.status !== 404) throw new Error(`content api ${res.status}`);
-    const fallback = await fetch('/data/content.json', { cache: 'no-cache' });
+    const fallback = await fetch(`${BASE}/data/content.json`, { cache: 'no-cache' });
     if (!fallback.ok) throw new Error(`default content ${fallback.status}`);
     return fallback.json();
   }
@@ -401,6 +407,17 @@
         return;
       }
       const data = Object.fromEntries(new FormData(form).entries());
+      if (STATIC) {
+        // No backend on the static build: hand the message to the visitor's mail app.
+        if (data.website) return; // honeypot
+        const body = [data.message, '', `${data.name}`, data.phone ? `Tel.: ${data.phone}` : '', data.email]
+          .filter((line, i) => line || i === 1)
+          .join('\n');
+        const subject = `Üzenet a weboldalról – ${data.name}`;
+        window.location.href = `mailto:info@sonogasztrobar.hu?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        showStatus('success', 'Megnyitottuk a levelezőprogramját a kitöltött üzenettel – ott tudja elküldeni. Ha nem nyílt meg, írjon nekünk közvetlenül az info@sonogasztrobar.hu címre, vagy hívjon minket.');
+        return;
+      }
       data.elapsed = Date.now() - startedAt;
       status.hidden = true;
       button.disabled = true;

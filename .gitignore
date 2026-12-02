@@ -1,5 +1,8 @@
 node_modules/
 
+# GitHub Pages build output (scripts/build-pages.mjs)
+_site/
+
 # Azure Functions local settings (may contain secrets)
 api/local.settings.json
 

@@ -1,11 +1,15 @@
 name: Azure Static Web Apps – build & deploy
 
+# The site is currently published on GitHub Pages (github-pages.yml) without the admin.
+# To go back to Azure (admin + API), restore the push / pull_request triggers below
+# and add the AZURE_STATIC_WEB_APPS_API_TOKEN secret.
 on:
-  push:
-    branches: [main]
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches: [main]
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+  # pull_request:
+  #   types: [opened, synchronize, reopened, closed]
+  #   branches: [main]
 
 permissions:
   contents: read

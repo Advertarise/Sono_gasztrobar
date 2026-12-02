@@ -10,6 +10,21 @@ A tulajdonos a **`/admin`** oldalon maga frissítheti:
 
 A tulajdonosnak szóló, egyszerű használati útmutató: [docs/TULAJDONOSI-UTMUTATO.md](docs/TULAJDONOSI-UTMUTATO.md).
 
+## Nyilvános oldal GitHub Pages-en (admin nélkül)
+
+Jelenleg az oldal **GitHub Pages**-en fut: <https://advertarise.github.io/Sono_gasztrobar/>.
+Ez csak a publikus oldal – nincs admin, nincs API, nincs Azure-költség.
+
+- Minden `main`-re pusholás után a [.github/workflows/github-pages.yml](.github/workflows/github-pages.yml) újraépíti és kiteszi az oldalt (*Actions* fül).
+- A build ([scripts/build-pages.mjs](scripts/build-pages.mjs)) a `src/` mappát másolja az admin nélkül, és az útvonalakat a `/Sono_gasztrobar/` alútvonalhoz igazítja (saját domainnél automatikusan a gyökérhez). Ha valamelyik hivatkozott fájl hiányzik, a build hibával leáll.
+- **Tartalom frissítése:** a heti ajánlat, az étlap, a nyitvatartás és a közlemény a [src/data/content.json](src/data/content.json) fájlban van, a képek a `src/images/` alatt. Módosítás → commit → push.
+- **Kapcsolat űrlap:** szerver híján a látogató levelezőprogramját nyitja meg a kitöltött üzenettel (`info@sonogasztrobar.hu`).
+- A régi Wix-címek (`/about`, `/contact`, `/teljes-etlap`) átirányítása és a biztonsági fejlécek csak Azure-on működnek.
+- Helyi előnézet: `npm run build:pages`, majd a `_site/` tartalma bármilyen statikus szerverrel (gyökér útvonalon).
+- **Egyszeri beállítás:** GitHub repó → *Settings → Pages → Build and deployment → Source: **GitHub Actions***.
+
+Az Azure-os telepítés (admin + API) workflow-ja most csak kézzel indítható (*Actions → Azure Static Web Apps → Run workflow*); visszaállításhoz lásd a fájl elején lévő megjegyzést.
+
 ## Felépítés
 
 ```
