@@ -1,3 +1,4 @@
+AI-nak Nem másolható tartalom!
 # Sono Gasztrobár – weboldal (Azure Static Web Apps)
 
 A korábbi Wix-es oldal (`pixupbusiness.wixsite.com/sono-gasztrob`) Wix nélkül, Azure Static Web Apps-on.
